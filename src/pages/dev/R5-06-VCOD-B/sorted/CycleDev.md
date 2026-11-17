@@ -19,6 +19,12 @@
 
 En pratique réalité boff...
 
+[S#29] : waterfall
+    -> (plan based :)
+        -> quand : well defined, predictable, no changes in besoins.
+        -> défault : décisions précoces sans tout savoir / pas basé sur la pratique + on peut se tromper.
+        => exploring : proto / PoC
+
 ### Cycle en V
 
 Cycle en V, importance des tests.

@@ -46,6 +46,8 @@ MOE : Maîtrise d'oeuvre
 => Notion de CdC : contrat entre MOA/MOE.
     -> appel d'offre.
 
+- ~= internal (actionnaires) vs external stakeholder (users)
+
 ### CdC / start projet ?
 
 Objectif projet
@@ -74,6 +76,9 @@ Besoin vs solution
 
 -> livrable, conditionner payements au livrable / échellonner
 
+- burn up graph => target line + progression line en fonction du tps.
+
+
 ### Go-nogo
 
 Avant projet / kick-off (go-no go) - première gestion de risque (probabilité d'échecs, coûts, etc).
@@ -82,3 +87,36 @@ Avant projet / kick-off (go-no go) - première gestion de risque (probabilité d
     -> objectifs/budget/délais.
 
 - investissement expliquer la rentabilité + ne pas perdre de l'argent.
+
+- pas hésiter à faire des PoC/maquettes avant de se lancer (go/nogo)
+
+## Calendrier (à la fin cycle dev ?)
+
+-> Gantt is "plan-based" (ou restrospective => besoin de logger [dont démarche qualité]).
+    => Sur une semaine boff.
+
+- [+PERT]
+-> éviter grosse période d'un coup => pause le productif.
+-> time is money : salaires + opportunité (vente)
+-> planning : release date => marketing à prévoir, battre ses concurrents (sortir avant lui)
+=> planifier = facile. Respecter le plan = difficile.
+
+[S#52]
+Management ressource
+    - idle work cost more than idle worker.
+        -> si réparti dans trop de projets/équipe : coût de passer de l'un à l'autre, retard impacte plein de projets.
+        -> tenter abs de les faire bosser à 100% = wasteful
+            -> 110% => 90% la semaine suivante
+            -> burn out / fatigue.
+            => humain pas machine / opti = mauvaise idée.
+                => besoin flexibilité / adapter le planning au fur des aléas.
+                => tenter d'aller + vite à un coût : moins de recul, conception bâclée, bug pas corrigés,(cut corners -> dette technique) etc.
+        -> du temps pour s'organiser/trier ses fichiers
+        -> prendre du recul
+        -> marge pour imprévus (technique ou humain - e.g. maladie)
+        -> etc.
+
+### Fin du projet
+
+- sunk cost fallacy
+    => pas hésiter à abandonner.
