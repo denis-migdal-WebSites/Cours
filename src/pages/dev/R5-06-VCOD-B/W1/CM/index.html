@@ -1,2 +1,119 @@
-[En cours d'écriture]
-=> cours débute le 07/12.
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf8"/>
+        <title>CM1 - Gestion d'un projet (DevLog)</title>
+        <meta name="color-scheme" content="dark light">
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <link   href="/@templates/page@2026/index.css"  rel="stylesheet">
+        <script  src="/@templates/page@2026/index.js"  type="module"></script>
+    </head>
+    <body>
+        <main>
+            <h1>Gestion d'un projet</h1>
+
+<h2>Contexte et bornes d'un projet</h2>
+
+<div>Un projet met en relation un <b>client</b> et un <b>prestataire</b>, dont les relations sont définies par un contrat.</div>
+
+<div>+ utilisateur. Ces trois rôles peuvent être des entités distinctes ou assumées par une entreprise (e.g. projet développé et utilisé en interne).</div>
+
+<div>Le client défini ce dont il a besoin, le prestataire défini comment il va faire.</div>
+
+<div>MOA : maîtrise d'ouvrage, représente le client (et ses intérêts) :
+    <ul>
+        <li>formalise/spécifie le besoin</li>
+        <li>défini les objectifs, le planning, et le budget</li>
+        <li>accompagne l'utilisateur dans le déploiement.</li>
+    </ul>
+</div>
+
+<div>MOE : maîtrise d'oeuvre, représente le prestataire (et ses intérêts) :
+    <ul>
+        <li>conception et construction de la solution technique</li>
+        <li>identification et planification des tâches.</li>
+    </ul>
+</div>
+
+<div>Relation régie par un contrat, qui défini les obligations de chacun, les process en cas de litiges, les pénalités en cas de manquements (e.g. retard).</div>
+
+<div>Avant de lancer le projet, go/no-go : décider si on se lance ou non :
+    <ul>
+        <li>rentabilité : bénéfices / coûts (c'est un investissement). Est-ce que l'argent ne serait pas mieux investi ailleurs ? i.e. comparer aux autres alternatives (dont ne rien faire => qui peut être un coût).</li>
+        <li>risques</li>
+        <li>durée du projet</li>
+        <li>etc.</li>
+    </ul>
+</div>
+
+<div>On va aussi fixer le périmètre/cadre du projet, ses objectifs/budgets/délais (un projet a un début et une fin), ainsi que transformer les besoins en objectifs qualifiables et qualifiables (pour la relation contractuelle).</div>
+
+<div>Kick-off : on lance le projet.</div>
+
+<h2>Cycle de développement logiciel</h2>
+
+<div>Motivation : une fois le projet lancé, comment s'organiser pour le réaliser.</div>
+
+(C#49-68)
+
+<h3>Cycle en cascade</h3>
+
+<div>Étapes successives avec tests/validation à la fin de chaque étape :
+    <ol>
+        <li>Faisabilité : go/no-go (l'avant projet)</li>
+        <li>conception : specs fonctionnelles (MOA) puis techniques (MOE)</li>
+        <li>réalisation</li>
+        <li>déploiement.</li>
+    </ol>
+</div>
+
+<div>Plus le projet est avancé, plus le modifier est coûteux, donc grande importance de la conception au début.</div>
+
+<h3>Cycle en V</h3>
+
+<div>Contrat => besoin d'une manière de valider qu'il a été respecté.</div>
+
+<div>On va donc "remonter" pour tester chaque niveau (donc un V)
+    <ol>
+        <li>expr. du besoin : recette utilisateur (est-ce qu'il répond au besoin ?)</li>
+        <li>conception générale/fonctionnelle : recette fonctionnelle (ou tests d'acceptations) [est-ce qu'il se comporte correctement ?]</li>
+        <li>conception archi : test d'intégration [est-ce qu'il s'intègre dans le système ?]</li>
+        <li>conception détaillée : test unitaires</li>
+    </ol>
+</div>
+
+<h3>Cycle en W</h3>
+
+<div>Problème : un projet peut être long, si on ne voit le client qu'au début et qu'à la fin (e.g. plusieurs années après) => effet tunnel. Si erreur d'inteprétation des specs, ou autre, très coûteux. À la fin, peut-être pas ce qu'il voulait, changer très coûteux ! + à la fin, projet terminé, budget consommé, plus de temps = pas de marge de manoeuvre pour modifier.</div>
+
+<div>Solution : faire un prototype pour le montrer au client. En gros enchaîner 2 cycles en V, avec un très petit au début (proto/PoC).</div>
+
+<div>Potentiellement 2 contrats : commencer par un proto court et rapide, puis décider ensuite si on poursuit le projet ou non.</div>
+
+<div>On peut même commencer par des maquettes statiques/descriptions IHM, avant de faire un PoC technique.</div>
+
+<h2>Livrables</h2>
+
+<div>Tunnel + Intégration hell (si plusieurs équipes).</div>
+
+<div>Enchaîner les livrables
+    - payement conditionné à chaque livraison (échelonne le payement)
+
+</div>
+
+<div>Gestion du budget et du calendrier.</div>
+
+<div>
+    - Gantt+PERT (cf W0)
+        - PERT à l'échelle macro (multi-projects)
+</div>
+
+-> Gantt is "plan-based" (ou retrospective => besoin de logger [dont démarche qualité]).
+    => Sur une semaine intérêt boff.
+
+-> time is money : salaires + opportunité (vente)
+-> planning : release date => marketing à prévoir, battre ses concurrents (sortir avant lui)
+=> planifier = facile. Respecter le plan = difficile.
+        </main>
+    </body>
+</html>

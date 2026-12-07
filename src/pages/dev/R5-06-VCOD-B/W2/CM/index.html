@@ -1,2 +1,434 @@
-[En cours d'écriture]
-=> cours débute le 07/12.
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf8"/>
+        <title>CM2 - Cycles itératifs et gestion des tâches (DevLog)</title>
+        <meta name="color-scheme" content="dark light">
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <link   href="/@templates/page@2026/index.css"  rel="stylesheet">
+        <script  src="/@templates/page@2026/index.js"  type="module"></script>
+    </head>
+    <body>
+        <main>
+            <h1>Cycles itératifs et gestion des tâches</h1>
+
+<h2>Cycles itératifs incrémentaux</h2>
+
+<h3>Changement de philosophie</h3>
+
+- avant.
+    - tester/déployer possible qu'à la fin du projet (pas pendant le projet)
+    -> exécution coûteuse/peu pratiques (e.g. vieux ordi / cartes perforées)
+    -> matériel pas accessible (ou pas encore existant) ou besoin d'une réservation préalable.
+        -> importance de la conception initiale, elle doit-être parfaite.
+    -> déploiement sur des CD vendus en magasins (donc une fois par an max).
+
+- mais effet tunnel.
+- on va toujours faire des erreurs.
+    - sur les estimations de temps (donc rush de fin de projet, on coupe les angles pour tenir le planning = dette technique).
+        -> imprévus
+        -> sous-estime le temps nécessaires.
+    - sur la conception, on ne peut pas penser à tout.
+- le client peut changer d'avis (ou le marché changer), besoin peut avoir évolué.
+- on prend des décisions précoces non-appuyées sur la pratique.
+    => premature opti is evil.
+    => tendance à généraliser (ce que ce soit nécessaire)
+    => etc.
+
+Reste approprié pour des projets dont les besoins ne changent pas, très prédictible, bien défini, et domaines très sensibles (e.g. aéronotique).
+
+- mais contexte a changé
+    - heureusement contexte a changé, tester et déployer très peu coûteux de nos jours, peut se faire instantanément.
+    - avant : scope + petit, moins de libs/framework/lang features
+    - moins d'xp qu'aujourd'hui.
+    - les systèmes sont plus complexes/imprévisibles, encore plus dur de faire un plan et de s'y tenir.
+
+- changement de stratégie :
+    - avant : tout prévoir au début, ne pas faire d'erreurs, ne pas modifier la conception.
+    - retarder le plus possible les décisions.
+    - concevoir pour la modification, de toute façon on va faire des erreurs, le tout est d'être plus flexible, que ce soit plus rapide et moins coûteux à modifier.
+
+<h3>Agilité</h3>
+
+=> plusieurs méthodes :
+    - agile.
+        - Scrum (structure du cycle)
+        - Lean (réduire le gaspillage)
+        - Kanban (répartition des tâches)
+        - Xtreme programming (historique, pratique de prog)
+
+manifesteagile.fr
+agilemanifesto.org
+
+- pas apprendre une méthode, juste les outils et adapter au projet.
+    -> comprendre les outils, et choisir celui qui convient/pertinent/adapté.
+- dogmatisme = contre-sens de ces méthodes.
+
+<h3>Équipes</h3>
+
+- sur des équipes réduites (5-9 pers), aux profils complémentaires (pas d'équipes UX, tests, BDD, dev, etc), mais l'ensemble des profils (évite des aller-retours inter-équipes dont la communication peut être lente et ralentir les projets).
+    - en proximité géographique, i.e. à côté. Même table dans un open space, même coin de couloir, etc.
+
+- si gros projets, plusieurs équipes, travaillant, e.g. chacun sur son propre domaine.
+
+- hiérarchie en matrice :
+    - groupes techniques (avec un "mentor technique").
+        - informations techniques (dont spécifique env entreprise)
+        - partages bons principes (dont conventions de l'entreprise)
+    - répartis dans des équipes projets (principale).
+
+- avec une certaine autonomie.
+
+<h3>Cycles courts</h3>
+
+L'objectif est alors d'effectuer des cycles (itérations) très courts (~1 semaine) afin d'avoir des retours clients le plus tôt possible, et donc un coût de modification très faible + évite les rush de fin de projet.
+
+- timeboxed : le cycle dure exactement 1 semaine, ne peut être étendu si on n'a pas fini (sauf si plusieurs jours fériés/ponts dans la semaine).
+    -> permet des réunions régulières à date/heures fixes (coût de coordination très faible).
+
+- adaptatif : on travaille semaine par semaine, si besoin de changements on peut faire tout de suite.
+    => pas de problème "fin du projet plus de budget".
+    => ofc nécessite de prioriser les tâches.
+
+=> permet de tester et d'expérimenter avant de faire un choix (on décide au fur et à mesure, et non tout au début).
+    => on prend des décisions sur des bases concrètes, limite les dettes techniques.
+    => peut impl. 2-3 versions de la même features.
+- expérimentation (pour prendre décision)
+    -> tester les différentes possibilités avant de choisir.
+        => faire le travail plusieurs fois, mais moins de proba de dette tech
+
+=> difficile à planifier, mais de toute manière, tout planning sera faux.
+
+- agile => contrat général mais plus moyens/temps
+    => continue ou non à la fin de chaque cycle
+    => client choisi les priorités.
+
+<h3>Itératif</h3>
+
+- incrémental : on produit toujours une version qui marche et on construit petit à petit par dessus.
+    => integration hell très réduit.
+    => on peut arrêter à tout moment (stop/continue).
+        - sunk cost fallacy => pas hésiter à abandonner.
+    => a tout moment, on a toujours une version qui marche / déployable à la fin de chaque cycle.
+
+- toujours une version fonctionnelle :
+    -> d'abord walking skeleton.
+    -> besoin de placeholders / version brute/minimale.
+        -> sera impl plus tard.
+        -> fonctionnel le + tôt possible,
+            e.g. formulaire => zone de texte JSON / ou juste API REST.
+        -> sera peaufiné + tard (notamment permet de faire le design une fois qu'on a tout le contenu au lieu de devoir modifier à chaque ajout d'un élément).
+        -> permet de démarrer + vite.
+        => et peut être que finalement version peaufinée pas nécessaire/vitale.
+            => on retarde la décision vers la fin, en fonction du temps restant.
+
+- top/down et bottom/up = mauvais.
+    - top-down : peaufine interface trop tôt / risque d'interdépendances.
+    - bottom-up : anticipe trop les besoins techniques.
+    -> partir du milieu, d'une feature :
+        => quelle est l'interface brute minimale pour mettre en place la fonctionnalité ?
+            => e.g. REST, zone de texte JSON, etc.
+            => en suivant le use case.
+            => utiliser des MOCK, puis les implémenter progressivement.
+            => peaufiner interface graphique au fur et à mesure, dans les grandes lignes (laisser les déplacements de pixels/couleurs à plus tard).
+
+<h3>Structure d'une itération (Scrum)</h3>
+
+- pas un mini cycle en V, mais gestion par tâches.
+    => il vaut mieux 90% de tâches finies à 100%, que 100% des tâches finies à 90% avec un rush de fin de cycle.
+
+
+1. Sélectionner les tâches du cycle (sprint planning)
+    - doit être rapide à faire.
+    - le client sélectionne, en accord avec les devs (pas juste le MOE).
+2. Faire (sprint).
+3. Présenter au client (sprint review)
+    - est-ce qu'il voulait ?
+    - prendre en compte ses feedbacks (peu coûteux)
+        -> dont demandes d'adaptations/modifications.
+    - "démonstration" du projet plus que présentation (slides).
+        => mais pas forcément live démo (peut être captures d'écrans).
+    - une même réunion peut servir à plusieurs projets.
+        -> permet de ne faire venir les stakeholders qu'une fois pour plusieurs choses.
+4. Améliorer le système (sprint retrospective)
+    -> doit concerner un sujet précis déterminé à l'avance (e.g. améliorer la procédure pour déploier, améliorer les tests unitaires, ou autre).
+    -> pas forcément 1/semaine si rien à dire.
+    -> réunions ad hoc possibles aussi.
+    -> pas le moment de collecter des retours, collectes de données objectives AVANT la réunion.
+    -> peut se faire juste avant le sprint planning du prochain cycle (pour limiter les interruptions de travails).
+
+Chaque jours, stand-in (pas plus 15min - timeboxed), pour faire le point rapidement sans que cela soit trop artificiel (peut être une pause café de 10h).
+    => peut apprécié si devs sous l'eau/en période de rush (ce qu'on souhaite éviter).
+
+<h3>Au delà des cycles</h3>
+
+- n'empêche pas une conception ou un planning global
+    => mais doit rester minimal.
+
+- au début une conception générale, mise en place de l'env de dev (walking skeleton).
+
+calendrier global :
+    - les grandes étapes (estimations plus qu'engagements)
+    - plus il sera précis, plus il sera faux.
+    - doit être flexible : replanification/adapatation (mais ne pas passer constamment son temps à cela pour tenter de faire tenir dans un calendrier).
+        => accepter qu'on aura jamais le temps de tout faire.
+        => décaler une deadline = moins de temps pour la suite/le reste.
+
+- release train :
+    - release à des dates précises (e.g. tous les trimestres)
+        => dans ce cas potentiellement un sprint pour du hardening, intégration, etc.
+
+- high level backlog/roadmap (permet de se repérer)
+    => vision des grandes étapes pour s'y retrouver.
+        => grandes étapes sans détailler : ne pas se noyer dans une myriades de petites tâches qu'on ne va pas faire tout de suite et qui vont polluer le backlog.
+    - roadmap : dans les grandes lignes ce qu'on veut faire
+        -> milestone.
+    - release planning
+        -> des dates aux grandes étapes du roadmap (des milestone).
+
+<h2>Gestion des tâches</h2>
+
+<h3>Qu'est-ce qu'une tâche ?</h3>
+
+- features
+- changes
+- defect / technical
+- technical debt (retarde le développement donc ont un réel coût financier)
+    => dette pas mauvaise en soit, juste savoir si on est prêt à la rembourser/capacité à la rembourser (en gros gérer ses dettes).
+
+feature :
+    - quoi, pour qui, pourquoi ?
+    - condition(s) de validations.
+
+On estime :
+    - leur coût/complexité
+    - urgence
+    - importance/valeur
+    => go/no go : est-ce que le coût vaut le bénéfice ? coût de l'annulation/retard de la tâche ?
+    => important et urgent en priorité.
+    => pas important mais urgent : décider de si on le fait ou non.
+
+=> valeurs numériques difficile à donner, préférer les labels, e.g. coût
+    => valeur numérique sera de toute manière fausse.
+    => en revanche, comparaison relative + facile à faire.
+        => pas besoin d'être précis.
+        => + variance se compense sur la moyenne.
+        => /!\ ne doit pas être un engagement (sinon les devs vont rajouter des marges ce qui gonfle la complexité/coût des tâches)
+    => permet d'avoir une estimation de la charge de travail sur le cycle.
+    => e.g. ...
+
+coût : estimé par les devs, urgence/importance par le client.
+    => mais échanges, devs peuvent arguer que dette technique importante.
+
+<h3>Waste (Lean)</h3>
+
+- réduire les tâches non-productives.
+    - réduire les documents techniques (UML)
+        -> deviennent très vite obsolète au fur et à mesure que le projet avance et change.
+        -> visualiser l'existant, oui.
+        -> pour échanger, oui.
+        -> global, oui.
+        -> comportement complexes, oui (mais on préfère éviter).
+        => attendre la stabilité avant de documenter.
+    - réduire les réunions à rallonge et les coûts de coordinations.
+
+- reduce waste
+    - not in production - n'apporte pas de la valeur.
+    - doc/admin - n'apporte pas de la valeur (faire le + tard possible)
+    - extra-feature : pas essentiels
+    - contexte switching
+
+<h3>Visualiser le travail (Kanban)</h3>
+
+-> visualiser
+    -> tâches en cours + leur état
+    -> charge de travail des personnes
+    -> blocages (tâche reste au même endroit longtemps)
+
+-> peut être 2D :
+    - étapes de dev / status en colonnes (avec buffers)
+    - personne en ligne ou type de la tâche (feature, refactor, etc)
+
+-> ticket
+    -> titre
+    -> # issue
+    -> date(s)
+    -> personne(s) assignée
+    -> label(s) avec des couleurs ou autres indicateurs visuels.
+
+<h3>Limiter le travail</h3>
+
+- traité comme des ouvriers (tâches/processus répétitives) vs comme des créatifs.
+    -> besoin de recul, de temps pour penser.
+    -> trop vite = dette technique.
+
+-> limiter le nombre de WIP.
+    - substanable pace sur le long terme (fast but do not hurry)
+        -> pas un sprint mais un marathon
+    - multi-task coûte.
+        - multi-tasking n'existe pas => task switching
+        -> changer de contexte.
+        -> stress (multiples deadlines - brain freeze)
+        -> ~2 tâches en // (permet de changer si bloqué).
+        -> si bosse sur plusieurs projets à la fois, un retard retarde tous les projets.
+
+- idle work cost more than idle worker.
+    -> tenter abs de les faire bosser à 100% = wasteful
+        -> 110% => 90% la semaine suivante
+        -> burn out / fatigue (fatigue = plus d'erreurs, moins productif)
+        => humain pas machine / opti = mauvaise idée.
+            => besoin flexibilité / adapter le planning au fur des aléas.
+            => tenter d'aller + vite à un coût : moins de recul, conception bâclée, bug pas corrigés,(cut corners -> dette technique) etc.
+    -> du temps pour s'organiser/trier ses fichiers
+    -> prendre du recul
+    -> marge pour imprévus (technique ou humain - e.g. maladie)
+    -> nez dans le guidon = erreurs.
+        -> parfois il vaut mieux de RIEN faire 15min et avoir la bonne idée.
+        -> pas un travail ouvrier : plus de temps travaillé != plus de production/qualité.
+    -> etc.
+
+- give slack time en autonomie
+    => ranger son bureau
+    => prendre du recul
+    => améliorer les process
+
+<h3>Assigner les tâches (Scrum+Kanban)</h3>
+
+- assigner les tâches au sprint vs aux devs.
+    - auto-assignations devs (une équipe).
+
+- backlog = liste des tâches à réaliser.
+    - bakclog grooming
+        - prioriser les tâches.
+        - grosses tâches découpées en petites tâches quand on va les faire.
+        - archiver les tâches qu'on ne fera pas (ne pas supprimer).
+
+- catégorisation des tâches en fonction de leur nature.
+- hiérarchies de backlog possibles e.g. par (sous-)produits/équipes/composants.
+
+=> si tâche pas finie, put back in backlog (potentiellement sélectionnée prochaine itération).
+- Lean vs Scrum : contrairement à Scrum, pas les tâches à faire dans le run, mais des "slots" libérés (les tâches continuent).
+
+- issues
+    - swarming : tous ce mettre dessus (critique)
+    - escalating : faire remonter le problème (l'équipe ne peut gérer seule).
+
+<h3>Refactor et petites tâches</h3>
+
+
+### Refactor
+
+=> dette technique : emprunter c'est pas mauvais en soit, mais il faut pouvoir rembourser.
+    => e.g. proto/PoC/etc.
+
+- il faut avancer, pas constamment réécrire.
+	- pas plus 30% du temps.
+		- en même temps qu'on modifie le code (boy scout rule)
+		- ou si modifie API et on va utiliser (évite d'écrire du code avec l'ancienne API qui devra donc être réécrit)
+	- early, often, but small (step by step)
+	- éviter les "major rewrite".
+		-> et si le cas
+			-> tester de manière indépendant (ne pas casser)
+			-> quand enfin intègre (donc casse), le faire quand on a le temps de finir.
+
+#### Petites tâches
+
+- comme refactoring, laisser du temps pour les petites tâches/détails afin de les éjecter du backlog.
+/!\ on a dû temps pour quelques petites tâche de 10min, mais pas pour 100 tâches de 1h => plusieurs jours.
+/!\ au "c'est un investissement, une fois que c'est fait on en sera débarassé".
+	- retarde le reste
+	- pas de garantie qu'on en sera débarassé ou que qq chose ne prendra pas sa place
+	- le temps passé n'est pas garanti (peu prendre du retard)
+		-> problématique si casse le système pendant son dev...
+	=> est-ce réellement utile MAINTENANT (repousser) ?
+		-> le laisser si dans son coin, que le reste marche.
+		-> comme refactor, pas plus 30%
+
+<h2>Pipeline de développement</h2>
+
+- déploiement et tests continus.
+
+- process automatisés, répétables (tâches répétitives).
+    - e.g. au push sur une branch script pour déployer.
+    -> garantie l'uniformisation des pratiques au sein de l'équipe.
+    -> pas besoin d'une documentation pas à pas (à retrouver dans sa dernière version), + évite erreurs de manip'.
+    => si trop enquiquinant/lent : ne sera pas fait (e.g. exec des tests).
+        + perte de temps si doit le faire à la main, temps qui pourrait être mieux alloué.
+
+- release = des artefacts (on produit des trucs qu'on déploie ensuite).
+    - à stocker, mais dans dans le dépôt git (github permet d'associer un release à un tag).
+
+<h3>Version</h3>
+
+- éviter d'avoir trop de versions en //
+    - 1 current.
+    - 1 en cours.
+    - potentiellement quelques legacy/LTS.
+        - prev. version sert de fallback si problème sur nouvelle version.
+        
+<h4>Nom des versions</h4>
+- versions : id = hash
+    - release : 1.2.3 (major, minor, patch)
+    - date (souvent mieux) ~> notamment nightly / CI/CD
+        - 20260101@HASH OU #HASH
+        - 26.04 (Ubuntu)
+    - code name (e.g. noms de bonbons - android, de personnage de toy story - debian).
+
+<h3>Déploiement/Intégration (branches Git)</h3>
+
+- si possible continue.
+    - branche principale est la branche sync avec tout le monde, celle en cours de travail.
+    - autres branches peuvent servir à automatiser les différentes étapes + freeze une version :
+        - e.g. staging / testing / stable / v1.12
+        -> merge est alors une "promotion".
+
+- dev ont leur propre branche sync avec main.
+    - idéalement sync même si feature pas finie.
+        -> juste désactiver la feature dans la config.
+            -> e.g. retirer un dossier du build distribué.
+    => garanti que tout le monde travail sur le même code (et évite/mitige les problèmes d'intégration)
+
+- problème : pouvoir retirer une feature.
+    -> si branche => plus sync avec le main.
+    -> peut ajouter un mot clef aux commits (pour pouvoir les annuler, mais nécessite de distinguer les commits de la feature des commits de nettoyage du code existant).
+    -> code de la feature dans un dossier => il suffit de retirer le dossier.
+
+- si bug à corriger en prod :
+    -> don't panic and trust the process (éviter le sur-bug).
+        => si continue : passer par la procédure doit être rapide.
+        => si pas grave, pas urgent à corriger.
+    => possibilité de rollback.
+
+<h3>Comment déployer</h3>
+
+1. Besoin de pouvoir rollback en cas de problèmes.
+2. De pouvoir sauvegarder et restorer les données.
+3. D'upgrade le système sans permet d'uptime ou de données.
+
+<h4>blue-green deployement</h4>
+
+- 2 versions en // (actuelle et future).
+- prépare la nouvelle version, et lorsque prête switch dessus (e.g. en changeant config reverse proxy pour pointer sur le serveur)
+- potentiellement, duplique les rq pour les rediriger les vers les 2 versions afin de voir le comportement de la nouvelle version et comparer ensuite les DB afin de voir les diff (sert de dernière vérification/test final).
+
+<h4>Canary releasing</h4>
+
+- Comme blue/green, mais switch progressivement.
+- comment par donner accès à un petit ensemble d'utilisateur, puis augmente progressivement la montée en charge (et voir comment cela se comporte).
+- peut servir pour du A/B testing (e.g. pour une feature)
+
+<h4>Le DB</h4>
+
+- 2 scripts par versions :
+    - rollforward (upgrade) et rollback (revenir en arrière).
+
+- avoir des DB séparées (e.g. 1 par service) afin d'éviter des impacts trop important des mises à jours.
+    -> mais permet pas d'avoir des foreign keys.
+
+- faire en sorte que l'app supporte plusieurs version de la DB :
+    -> permet de découpler la maj de l'app et de la DB.
+    -> procédures et views comme couche d'abstraction (interface).
+
+        </main>
+    </body>
+</html>

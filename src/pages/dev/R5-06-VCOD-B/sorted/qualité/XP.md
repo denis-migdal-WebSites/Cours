@@ -1,0 +1,2 @@
+- pair programming (plutôt pour intégration/formation nouveau)
+- pair review

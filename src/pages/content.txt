@@ -103,12 +103,13 @@
             - #bank:Banque de questions
             - #cur:Sujet
     - R5-06-VCOD-B:[S5-VCOD] Gestion de projet
-        + W0:0. Git
-        + W1:1. CdC + Kick off
+        + W0:0. Gantt/PERT
             - CM
-        + W2:2. Cycle de vie logiciel + agile
+        + W1:1. Gestion d'un projet
             - CM
-        + W3:3. Gestion et suivi de projets
+        + W2:2. Cycles itératifs et gestion des tâches
+            - CM
+        + W3:3. Qualité
             - CM
         --
         + annales:Annales
