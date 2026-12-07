@@ -109,7 +109,7 @@
             - CM
         + W2:2. Cycles itératifs et gestion des tâches
             - CM
-        + W3:3. Qualité
+        + W3:3. Qualité logicielle
             - CM
         --
         + annales:Annales
