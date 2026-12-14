@@ -1,1 +1,0 @@
-- son propre backlog (ou un label pour filtrer)
