@@ -8,8 +8,11 @@ concurrency:
   group: "pages"
 
 jobs:
-  build:
+  build_and_deploy:
     runs-on : ubuntu-latest
+    permissions:
+      pages   : write
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -17,21 +20,6 @@ jobs:
       - run : |
           npm install
           npm run build || true
-      - uses: actions/upload-artifact@v7
-        with:
-          name: dev
-          path: './dist/dev'
-  deploy:
-    needs      : build
-    runs-on    : ubuntu-latest
-    permissions:
-      pages   : write
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: dev
-          path: './dist/dev/'
       # Upload github-pages (3 steps)
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
