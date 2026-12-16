@@ -12,13 +12,323 @@
         <main>
             <h1>Qualité logicielle</h1>
 
+- But d'un projet c'est d'être utilisé (sinon ne sert à rien de le créer hors proto/PoC ofc)
+
+- Pour cela :
+    - fonctionnel : doit produire des résultats corrects, mais ne suffit pas.
+    - évolutif (sinon devient obsolète).
+        => besoins métiers évoluent.
+        => législation évolue.
+        => nouveaux besoins métiers.
+        => évolutions technologiques.
+        => etc.
+    + stabilité/retro-compatibilité des API (sinon utilisateur doit modifier constamment son code) [en gros casse les clients]
+    - disponible & performant (sinon pas utilise)
+    - légal & ergonomique & sécurité (ofc).
+
+Sauf que incidents/bugs/attaques arrivent.
+- réaction (souvent le cas): on se débrouille avec ce qu'on a (e.g. perte de données sans sauvegarde)
+    -> rétablir le service au plus tôt.
+- proaction :
+    -> prévenir (empêcher le problème)
+        -> mitigations : comment réduire l'impacte.
+        -> éviter? : réduire la proba.
+        e.g. une sauvegarde toutes les semaines.
+    => établir un plan : que faire en cas de problème ?
+        -> éviter le chaos.
+    => analyse : qu'est-ce qui pourrait mal se passer (erreurs matérielles ou humaines) ?
+        -> analyses (vulnérabilités/risques/dangers)
+    ~> self healing mechanisms : e.g. relancer serveur, ajouter des nodes, etc.
+-> proaction trop tard lors de la reaction...
+- amélioration continue : tirer les leçons des incidents précédant pour ne pas en reproduire les erreurs
+    => démarche qualité/amélioration continue.
+        => DMAIC : define, Measure, Analyse, Improve, Control.
+        => KANO.
+        => 
+    => post-mortem
+        - timeline/retrospection : quoi ? actions, causes, conséquences/impacts.
+        - trigger (origine de l'incident - pas forcément du risque) + contributing factors.
+            -> pas juste cause "bas niveau" mais aussi systémiques qui ont permis à la cause d'émerger, ou qui ne l'ont pas empêché.
+        - comment éviter que cela ne se reproduise ?
+        - blameless vs accountability (own it), les erreurs vont de toute manière arriver.
+
+-> besoins vs moyens.
+    - SLI/SLO/SLA : Service Level (Indicator/Objective/Agreement)
+        - SLI : métrique qui a du sens.
+        - SLO : objectif pour SLI.
+        - SLA : que faire si SLO pas atteint.
+-> pas la peine d'engager des ressources pour 99.999% reliability pour service pas sensible.
+    -> coût vs impact * proba.
+    ~> enfin pas exactement, car plusieurs petit impact peut être absorbé, un gros impact d'un coup = fin.
+    => e.g. soulever 10kg chaque jour : ok. soulever 3 tonnes en une fois = pas possible.
+
+<h2>Incidents</h2>
+
+- structure :
+    - détection
+    - analyse (dont triage : quoi ? qui est resp ? importance de l'incident ?)
+    - mitigations
+    - investigation
+    - rétablir.
+
+=> tickets
+    => Kaban plus que Agile => car (interrupt driven work)
+    => si urgent/tout de suite, pas Kanban.
+
+Différents temps (qu'on veut minimiser):
+    - détection
+    - réaction
+    - mitigation (?).
+    - remise en état.
+
+-> TTD/TTR/TTM : time to detect/resolve/mitigate.
+-> MTTR : Mean Time To Recovery.
+
+=> automatisation peut être investissement, mais peut faire gagner du temps lors des incidents (moments où on n'a pas le temps), éviter des erreurs sous l'effet du stress, etc.
+
+<h3>Observabilité</h3>
+
+- lors des incidents, diminuer les délais :
+    - détection : il se passe qq chose.
+        - tickets pas suffisants (lent, beaucoup, et si tickets down ?)
+    - analyse : que ce passe-t-il pour mitiger ?
+    - investigation : que ce passe-t-il pour corriger ?
+
+Type données :
+    - état :
+        - métriques (performances/consommation)
+            - real-time : actuel.
+            - time série : évolution/historique.
+    - ce qu'il se passe :
+        - traces (event d'une opération donnée)
+        - logs (timestampée).
+            -> dont logs d'erreurs / crash reports.
+
+<h4>Erreurs</h4>
+
+- erreurs : donner info au client + save dans logs spéciaux + pas donner info "sensibles" qui pourrait être un vecteur d'attaque.
+    - code à communiquer.
+    - description affichée à l'user + conseils (quoi faire)
+        => envoyer sous forme structurée puis traduire/formatter dans l'UI (localisation).
+    - id de l'erreur pour la retrouver dans les logs/traces.
+
+<h4>Audit/Restorer les données</h4>
+
+- retrouver les états précédents : event sourcing/snapshots/backups, etc.
+    - Event sourcing : enregistrer état comme une succession d'opérations (sert d'historique et permet de retrouver l'état à un instant T / permet des audits), état actuel sous la forme d'un (ou plusieurs) snapshots pour les perfs (éviter de tout rejouer).
+    - delete => archiver.
+        -> deleted field avec une date (plutôt que boolean)
+            - pour un changement d'état, date mieux que boolean car contient + d'info.
+        => au pire période de grâce (converser un peu).
+    - auteur opération (pas juste le rôle) + date/snapshots.
+
+-> crash peut intervenir lors d'une opération e.g. les données sont dans un état inconsistant.
+    => besoin d'annuler l'opération qui était en cours.
+        => transactions.
+            => flag dans l'entrée correspondante
+            => fichier "à côté" puis remplacer l'ancien fichier par le nouveau.
+
+[Move 2 ASL?]
+-> save
+    => dépend du type de données.
+    => e.g. données déjà sav/redondants/calculées (e.g. git/BDD): pas nécessairement besoin
+    => ou données pas importantes / temporaires.
+    => au contraire : données sensibles, sav + fréquente/sécure
+-> RPO/RTO/RWO : Recovery (point/time/window) Objective.
+    => point : dernière sauvegarde restorable.
+    => window : première sauvegarde restorable.
+    => time : cb de tps pour restorer.
+-> backup vs snapshots
+    => snapshots opti : ce qui n'a pas changé n'est pas copié (copy on write)
+        => donc si problème matériel...
+-> ASL fix: pour sav, on veut un état cohérent.
+    => arrêter les écritures.
+    => transactions en cours 
+        => les finir ou avoir un flag ou écrire dans un fichier temp puis mv quand fini.
+    => mais le + efficace/sûr : arrêter le service ou utiliser l'export dédié.
+=> restore : partial ou complet.
+    => e.g. recup ancienne version d'un fichier.
+-> PITR : point in time recovery : restorer n'importe quelle version du fichier.
+    => généralement avec event sourcing.
+
+=> logs/trace :
+    - durée de conservation
+    - réduire au court du temps.
+        - agrégats peuvent être conservés + longtemps.
+        - réduire colonnes (retirer les- importants)
+        - réduire les entrées (sample pas forcément aléatoire)
+        => des données peuvent manquer.
+
+<h4>Tableau de bords</h4>
+
+- données
+    - analytics : Pages Web mais aussi API Rest
+    - latencies (means/pics) [temps de réponse]
+        -> avant traitement (queue) [donc queue size]
+        -> de traitement.
+    - throughput / trafic
+    - erreurs (compter)
+    - taille des artefacts/livrable.
+    - consommation de ressources (CPU/Mémoire/GPU/Disk/inodes/réseau IO/DB IO)
+
+- logs doivent permettre investigations :
+    - structurées (permet parsing)
+        - log level pour filtrer (e.g. warning, error, info)
+    - timestamp (quand)
+    - quoi / contexte (e.g. session ID)
+    => /!\ éviter pertes de logs en cas de crash.
+        => service externe qui se charge de les écrire par bloc/batch.
+
+- données :
+    - real time : état actuel
+    - time serie : historique/évolution.
+
+-> infinité de choses qu'on peut collecter/calculer/visualiser (mais pas infinité de stockage/calculs)
+    -> pour un objectif donné (cf SLO)
+        -> health check : vérifier que le système fonctionne.
+            -> get system/server status.
+            -> e.g. fausses rq (dry run) pour vérifier que cela marche encore.
+                => en gros test en prod.
+        - alerter : proactif
+            -> mail/SMS.
+            -> watchdog : alerte quand condition atteinte.
+                -> quand seuil atteint.
+                -> quand progression trop rapide (anticipe).
+                -> détection d'anomalie/outliers ~> évite d'avoir un seuil fixe, plus fin.
+                    => méthode 6 sigmas (déviation de 6 sigma), mais d'autres méthodes stats possibles.
+                    => si part d'aléa dans les métriques => il y a donc du bruit.
+                    => maximiser vrai positifs, minimiser faux positifs.
+                    => /!\ aléa mais pas forcément indépendant !
+            -> sélectionner les alertes par importance : anecdote du crash d'avion car toutes les alertes se déclenchaient => confusion, impossible d'identifier la cause.
+            -> granularité :
+                -> global vs groupe (user/rq) vs individu (user/rq)
+                -> peut être ok pour global mais nok pour un groupe.
+                    -> détecter les éléments communs pour catégoriser le gp.
+                    -> encore des stats !!!
+        - analyse : reactif.
+        - audits : après les faits.
+
+=> dashboard : en fonction de l'usage.
+    => monitorer générique.
+    => en réponse à une catégorie d'alerte/incident/domaine (mettre en avant les éléments nécessaires au traitement).
+
+<h2>Prévention ?</h2>
+
+- Observabilité : détecter avant l'incident.
+- ctrl d'accès / minimisation info
+    /!\ logs peut contenir données sensibles.
+    -> e.g. mdp dans requête HTTP.
+    -> multi-party auth pour accéder aux données sensibles.
+    -> peut être stocké localement par le client, ou enregistré chiffré.
+        -> info envoyées manuellement par l'user (e.g. lors d'un report)
+        -> ne pas faire confiance aux données du client (vulnérable).
+- computer says no
+    -> il y a toujours des cas exceptionnel, donc il faut pouvoir les prendre en compte, sans permettre de contourner entièrement le système.
+    -> permettre aussi de corriger les erreurs des utilisateurs (e.g. erreur de saisie).
+
+- ne pas déployer quand ressources pas là (e.g. jours fériés, vendredi soir, etc).
+    -> quand déploye truc critique, repousser les tâches moins importantes (moins de trucs qui plantent en même temps et cascades/conjonctions de problèmes).
+
+- features (?):
+    - flag pour désactiver.
+    - emergency stop/degraded mode.
+
+- tester
+    - procédures
+        -> vérifier qu'elles fonctionnent
+        -> et s'entraîner.
+    - stress test (dont test de charge) / tests de perfs
+    - smoke test
+    - sandbox de l'API : permet aux clients de l'API de tester, reset régulièrement e.g. toutes les nuits.
+    - etc.
+
+<h3>Résilience/Load</h3>
+
+- Redondance/résilience
+    - notamment masse importante de messages -> load balancing.
+    - complexe = plus de problèmes.
+    - proba incident augmente, proba blackout diminue.
+    - perf : db read duplication.
+    => coût matériel + opérationnel (sync).
+- queue avant service (évite perte des rq) + retry (+ strat éviter flood)
+    + observabilité sans modifier le service.
+    => réduit proba erreur si assumé indépendant (pas si erreur dure trop longtemps).
+    => random exponential backoff.
+        => en cas de surcharge, retenter plus tard.
+            => mais de + en plus tard (évite accumulation)
+            => aléatoire (évite tous en même temps)
+            => peut aussi un max retry.
+
+- load shedding / gracefull degradation : couper le moins important pour libérer des ressources pour le reste.
+
+- rate limits
+    -> éviter qu'un client (ou qu'un service) ne prenne toutes les ressources (DOS du reste).
+
+- découper en services isolés : isole les erreurs.
+    -> proba erreur augmente, mais portée diminue.
+    -> erreur dans feature peu importante n'empêche pas exécution du reste.
+
+- diviser par zone géographique (sharding).
+    -> éviter les sync, laisser les données dans chaque régions.
+    -> permet aussi perf en mettant les données au plus prêt de l'user.
+    -> peut être par entité (entreprise) ou autre.
+    => permet aussi d'adapter les règles spécifiques des pays, souveraineté des données, etc.
+
+- DDD : un DB per domain.
 - mirror DB / séparer DB read de DB write (pour les perfs et représentation opti). [pour être + précis : modèle].
 
-<h2>Déploiement ?</h2>
+- reverse proxy, le laisser gérer :
+    - TLS/Certificats
+    - caches.
+    - rediriger les flux : load balancing / AB testing
+    - queue / monitoring
 
-<h2>Maintenance</h2>
+<h3>Qualité du code</h3>
 
-<h2>Monitoring</h2>
+- pair programming (plutôt pour mentors/intégration dans l'entreprise, formation) ~> permet de communiquer les "valeurs" de l'entreprise.
+    => pair review : si problèmes dans un PR par exemple.
+
+- pour coder : expérimentation puis refactor.
+    => une fois que "ça marche", peaufiner/nettoyer.
+
+- bugs/dettes avec leur propre backlog (ou label pour filtrer).
+
+plus ATP?
+    - static code analysis / méthodes formelles.
+    - empêcher les états invalides
+
+<h2>CM2 ?</h2>
+
+<h3>Équipes</h3>
+
+- devopts
+    - avant frontière entre devs et opérateurs (gèrent les serveurs/les tickets support = sysadmins)
+        => chacun ses intérêts (features vs stabilité/sécurité)
+    - supprimer cette frontière : pas le coût de la frontière, + prévoir stabilité à la conception.
+    - e.g. s'assurer d'avoir un env de test qui produit prod, modification de l'env de prod direct, etc. [réduit des latences + si ops en retard, retarde tout].
+        - + de liberté, - de latence, + de balances (feature/stabilité), + de considérations tôt dans le dev.
+
+<h3>Versions</h3>
+
+- retro/forward compatibility
+    -> deprecate : ne pas retirer tout de suite, mais envoyer un warning.
+        -> prévoir une date de retrait (pour ne pas oublier)
+    -> legacy/vX/LTS :
+        => coût en sécurité/maintenance si on conserve.
+    => version : whole product ou per service/features/endpoint/URL
+        -> version peut être indiqué dans l'URL.
+        -> ou dans les méta de la requête (e.g. ~Accept HTTP) [négocie version avec le serveur].
+    -> versions
+        -> experimental (on dev) : casse/instable.
+        -> nightly (on integration/qa) : version stable build toutes les nuits (version actuelle du code)
+        -> next ou preview (on staging - construit la rc) : client peut commencer à tester.
+        -> latest (on production).
+        => env "sandbox" : pour les client tester leur API.
+    => expérimental peut aussi être per feature.
+        => experimental.
+        => unstable.
+        => testing.
+        => stable.
 
         </main>
     </body>
